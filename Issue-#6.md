@@ -91,7 +91,7 @@ actionbar는 theme에서 noactionbar로 지정, setsupportactionbar(toolbar)로 
 AppBarConfiguration : drawerlayout이 최상위 수준 대상을 찾아 up 버튼을 설정할지 안할지를 결정
 -> setOf(nav_daily, nav_monthly)로 최상위 수준 fragment들을 직접 설정
 
-### MainAcitivity.kt
+### MainActivity.kt
 ~~~
 <MainActivity.kt>
 class MainActivity : AppCompatActivity() {
