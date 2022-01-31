@@ -54,6 +54,8 @@ navigation에서 데이터를 전달 '받고자 하는' fragment의 argument를 
 </navigation>
 ~~~
 
+추가로 navigate 하면서 fragment를 이동할 시 backstack에 fragment가 쌓여버리는 현상이 발생해서 popUpTo, popUpToInclusive 로 해결하였다.
+popUpto는 가르키는 navigation으로 이동하면서 쌓인 backstack을 제거하고, popUptoInclusive = true는 현재 이동한 fragment의 backstack까지 제거해서 해당 액션 이후 아무런 backstack이 남지 않게 된다.
 ~~~
 <발신>
 val action = DailyWritingFragmentDirections.openAdd("daily") //openAdd는 navigation에서 정의한 action(A fragment -> B fragment) + 타입에 맞게 전달
