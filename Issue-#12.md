@@ -70,3 +70,59 @@ val value = args.type (argument name)
 기본적인 사이즈가 있기 때문에 고려해서 만들어야 한다.
 xml attribute로 설정이 안되는, 코드 부분에서 minvalue와 maxvalue를 설정해줘야 작동하기 시작한다.
 value는,,  xml attribute 중 value = "@={viewModel.~~~}" 로 양방향 databinding으로 받아주었다.
+
+### databinding
+
+사용하는 fragment에서 viewmodel 선언 후 xml 에서 선언한 <layout> <data> <variable> 내의 뷰 모델과 연결
+~~~
+binding = DataBindingUtil.inflate(inflater, R.layout.fragment_daily_writing_add, container, false)
+binding.viewModel = viewModel
+binding.lifecycleOwner = this.viewLifecycleOwner
+~~~
+
+### roommodule
+roommodule 내에서 dao를 사용하기 위해 dao를 provide 하고 dao를 사용하기 위한 appdatabase 위해 appdatabase도 provide 한다
+provide appdatabase -> dao -> repository가 @module에서 모두 일어남
+
+### setTextsize
+아래 코드처럼 typedvalue 작성하지 않으면 sp의 3배 값이 출력된다.
+~~~
+setTextSize(
+TypedValue.COMPLEX_UNIT_PX,
+resources.getDimensionPixelSize(R.dimen.daily_writing_item_title_size).toFloat())
+~~~
+
+### bottomsheet dialog
+bottomsheet 밖에 클릭 시 bottomsheet close 하게 만듦.
+이건 구글링 많이 해봤는데,, xml에 nestedscrollview를 써라 bottomsheetcallback으로 행동을 다시 정의하라 많았는데 isDraggable을 false로 두면 끝이다.
+이것만이 bottomsheet의 drag를 막음과 동시에 안의 recyclerview가 움직일 수 있게 해주었다.
+~~~
+dialog.setCanceledOnTouchOutside(true)
+dialog.behavior.isDraggable = false
+~~~
+
+그리고 bottomsheet의 외부를 투명하게 만들기 위해 구글링한 코드를 그대로 가져왔는데 나중에 다시 손보면서 공부 필요.
+~~~
+<style name="transparent_dialog">
+    <item name="android:windowFrame">@null</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowIsFloating">true</item>
+    <item name="android:windowContentOverlay">@null</item>
+    <item name="android:windowTitleStyle">@null</item>
+    <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    <item name="android:windowSoftInputMode">stateUnspecified|adjustPan</item>
+    <item name="android:background">@android:color/transparent</item>
+</style>
+~~~
+
+
+### Calendar
+calender 사용이 처음인데 instance 받고 set으로 현재 날짜 지정해준 다음 그에 대한 정보를 가져올 수 있었다. 앞으로 더 사용하기 위해서는 공부해야 한다.
+~~~
+val cal = Calendar.getInstance()
+cal.set( currentYear, currentMonth - 1, currentDay )
+return cal.getActualMaximum(Calendar.DAY_OF_MONTH)
+~~~
+
+### Type converter
+결국 dailyitem에서 dailymemo 는 MutableList<DailyMemo>로 들어가게 되었는데, mutablelist의 type이 뭐든 간에 mutablelist -> json, json -> mutablelist로 변환해주는 typeconverter를 만들기만 하면 작동한다. 여기서 양방향의 typeconverter를 만들어야 한다. 아직 사용하지 않는다고 일단 하나만 만들었다가 앱이 계속 죽었다.
