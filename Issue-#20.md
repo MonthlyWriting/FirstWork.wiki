@@ -67,3 +67,32 @@ const는 LocalDate.now()와 같이 클래스가 아닌 string, int와 같은 단
 ### 일말결산 design
 아무래도 이전 scrollview에 모든 항목을 넣은 것보다 깔끔하게 되었다. item frame도 제거하니 탁 트이고 좁은 느낌이 들지 않는다.
 UI/UX 는 찾아보고 느껴보면서 간편하고 깔끔한 방향으로 만들 수 있게 계속 공부해야 하는 것 같다.
+
+### RecyclerView Context
+RecyclerView 내에서 context를 받기 위해서 parameter로 context를 전달하는게 아니라, 안에서 viewholder의 parent.context를 받아올 수 있다.
+~~~
+private lateinit var context: Context
+
+override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DailyCheckItemViewHolder {
+    context = parent.context
+    return DailyCheckItemViewHolder(DailyCheckItemBinding.inflate(LayoutInflater.from(parent.context),parent,false))
+}
+~~~
+
+### toast function
+~~~
+fun Any.toast(context: Context): Toast {
+    return Toast.makeText(context, this.toString(), Toast.LENGTH_SHORT).apply { show() }
+} 
+~~~
+
+### font
+ttf 파일 다운 후 xml 파일 생성
+~~~
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/_alexbrush_regular"/>
+</font-family> 
+~~~
